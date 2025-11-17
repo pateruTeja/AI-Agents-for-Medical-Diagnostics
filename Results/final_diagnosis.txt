@@ -1,10 +1,14 @@
 ### Final Diagnosis:
 
-- Panic disorder with hyperventilation/dysfunctional breathing
-  - Reason: Abrupt 10–20 minute episodes of palpitations, chest tightness, dyspnea, diaphoresis, and “impending doom” with a normal cardiac workup; history of anxiety; pulmonology notes panic-related hyperventilation/dysfunctional breathing.
+**Multidisciplinary Team Analysis:**
 
-- Intermittent cardiac arrhythmia (paroxysmal SVT or symptomatic ectopy; brief AF less likely but possible)
-  - Reason: Palpitations/skipped beats with occasional PVCs documented; a 24-hour Holter can miss brief paroxysms; cardiology recommends extended ambulatory monitoring and consumer ECG capture; symptoms may be provoked by stress/caffeine or posture (IST/POTS also considered).
+* **Possible Health Issues:**
+  * **Cardiac-Related Issue 1:** **Coronary Artery Disease (CAD)**: The patient's Holter monitor revealed PVCs, which can be associated with CAD. A stress test and cardiac imaging studies may be necessary to evaluate the patient's cardiac function and rule out CAD.
+  * **Psychological Issue 1:** **Anxiety Disorder**: The patient's symptoms and history suggest an anxiety disorder, which may be contributing to their physical symptoms. CBT and stress management techniques may be necessary to manage their anxiety levels.
+  * **Pulmonary Issue 1:** **Panic Disorder or Anxiety Attacks**: The patient's symptoms of shortness of breath, chest pain, dizziness, and sweating may be related to anxiety attacks or panic disorder. A psychological evaluation and lifestyle modifications may be necessary to assess the patient's anxiety levels and promote relaxation techniques.
 
-- GERD with esophageal spasm and reflux-related laryngeal/bronchospasm
-  - Reason: GERD/esophageal spasm can mimic angina and trigger chest tightness/dyspnea; pulmonology notes reflux-induced laryngospasm/bronchospasm; plans include optimized PPI timing, possible BID trial, alginate, and ENT evaluation for laryngopharyngeal reflux/inducible laryngeal obstruction.
+**Brief Explanations:**
+
+* **Cardiac-Related Issue 1:** CAD can cause PVCs, which may be a sign of underlying cardiac conditions. A stress test and cardiac imaging studies may be necessary to evaluate the patient's cardiac function and rule out CAD.
+* **Psychological Issue 1:** Anxiety disorder can contribute to physical symptoms such as chest pain and shortness of breath. CBT and stress management techniques may be necessary to manage the patient's anxiety levels.
+* **Pulmonary Issue 1:** Panic disorder or anxiety attacks can cause symptoms such as shortness of breath and chest pain. A psychological evaluation and lifestyle modifications may be necessary to assess the patient's anxiety levels and promote relaxation techniques.
