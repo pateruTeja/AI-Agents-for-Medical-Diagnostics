@@ -1,0 +1,22 @@
+Patient Input:
+
+
+
+
+i feel pain in lungs
+
+
+=== Specialist Results ===
+
+Pulmonologist:
+No response.
+
+Cardiologist:
+No response.
+
+Psychologist:
+No response.
+
+=== Multidisciplinary Summary ===
+
+No combined summary could be generated.

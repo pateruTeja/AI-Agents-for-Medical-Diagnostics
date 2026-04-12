@@ -1,0 +1,21 @@
+Patient Input:
+
+
+
+feeling stomach pain and loose motions
+
+
+=== Specialist Results ===
+
+Cardiologist:
+No response.
+
+Psychologist:
+No response.
+
+Pulmonologist:
+No response.
+
+=== Multidisciplinary Summary ===
+
+No combined summary could be generated.
