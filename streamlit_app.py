@@ -155,56 +155,59 @@ if run_btn:
     if manual_input.strip():
         user_text = user_text + "\n\n" + manual_input
 
-    st.info("⏳ Running selected specialists...")
+    with st.spinner("⏳ Running selected specialists..."):
+        # Instantiate chosen agents
+        agent_map = {}
+        for s in specialists:
+            if s == "Cardiologist":
+                agent_map[s] = Cardiologist(user_text)
+            elif s == "Psychologist":
+                agent_map[s] = Psychologist(user_text)
+            elif s == "Pulmonologist":
+                agent_map[s] = Pulmonologist(user_text)
+            elif s == "Neurologist":
+                agent_map[s] = Neurologist(user_text)
+            elif s == "Endocrinologist":
+                agent_map[s] = Endocrinologist(user_text)
 
-    # Instantiate chosen agents
-    agent_map = {}
-    for s in specialists:
-        if s == "Cardiologist":
-            agent_map[s] = Cardiologist(user_text)
-        elif s == "Psychologist":
-            agent_map[s] = Psychologist(user_text)
-        elif s == "Pulmonologist":
-            agent_map[s] = Pulmonologist(user_text)
-        elif s == "Neurologist":
-            agent_map[s] = Neurologist(user_text)
-        elif s == "Endocrinologist":
-            agent_map[s] = Endocrinologist(user_text)
+        # Run Agents concurrently
+        responses = {}
+        with ThreadPoolExecutor(max_workers=len(agent_map)) as executor:
+            futures = {executor.submit(agent.run): name for name, agent in agent_map.items()}
+            for future in as_completed(futures):
+                name = futures[future]
+                try:
+                    responses[name] = future.result() or "No response."
+                except Exception as e:
+                    responses[name] = f"Error: {e}"
 
-    # Run Agents concurrently
-    responses = {}
-    with ThreadPoolExecutor(max_workers=len(agent_map)) as executor:
-        futures = {executor.submit(agent.run): name for name, agent in agent_map.items()}
-        for future in as_completed(futures):
-            name = futures[future]
-            try:
-                responses[name] = future.result() or "No response."
-            except Exception as e:
-                responses[name] = f"Error: {e}"
-
-    st.success("Specialist analysis completed.")
+        st.success("Specialist analysis completed.")
 
     # Generate final multidisciplinary summary
-    st.info("🧠 Generating Multidisciplinary Summary...")
+    with st.spinner("🧠 Generating Multidisciplinary Summary..."):
+        team_agent = MultidisciplinaryTeam(
+            cardiologist_report=responses.get("Cardiologist", ""),
+            psychologist_report=responses.get("Psychologist", ""),
+            pulmonologist_report=responses.get("Pulmonologist", ""),
+            neurologist_report=responses.get("Neurologist", ""),
+            endocrinologist_report=responses.get("Endocrinologist", "")
+        )
 
-    team_agent = MultidisciplinaryTeam(
-        cardiologist_report=responses.get("Cardiologist", ""),
-        psychologist_report=responses.get("Psychologist", ""),
-        pulmonologist_report=responses.get("Pulmonologist", ""),
-        neurologist_report=responses.get("Neurologist", ""),
-        endocrinologist_report=responses.get("Endocrinologist", "")
-    )
-
-    summary = team_agent.run() or "No combined summary could be generated."
+        summary = team_agent.run() or "No combined summary could be generated."
 
     # Display Results
-    st.header("Specialist Results")
-    for role in specialists:
-        st.subheader(role)
-        st.text_area(f"{role} Output", value=responses.get(role, ""), height=150)
+    st.markdown("---")
+    st.header("🌟 Multidisciplinary Executive Summary")
+    with st.container(border=True):
+        st.markdown(summary)
 
-    st.header("Multidisciplinary Summary")
-    st.text_area("Summary", summary, height=200)
+    st.markdown("---")
+    st.header("🔬 Individual Specialist Findings")
+    st.info("Expand the sections below to review individual specialist consultation notes.")
+    for role in specialists:
+        with st.expander(f"View {role} Report"):
+            st.markdown(responses.get(role, ""))
+
 
     # Generate PDF + TXT
     st.success("📄 Generating PDF & TXT Reports...")

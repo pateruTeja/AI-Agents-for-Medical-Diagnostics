@@ -9,6 +9,7 @@ __pycache__/
 # Environment files
 .env
 .env.*
+apikey.env
 
 # Distribution / packaging
 .Python

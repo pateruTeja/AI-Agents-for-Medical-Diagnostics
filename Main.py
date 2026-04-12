@@ -62,6 +62,9 @@ if __name__ == "__main__":
     parser.add_argument("--specialists", nargs="+", help="List of specialists to run", required=False)
     args = parser.parse_args()
 
+    print("Loaded GROQ_API_KEY:", os.getenv("GROQ_API_KEY"))
+    print("Loaded OPENAI_API_KEY:", os.getenv("OPENAI_API_KEY"))
+
     text = ""
     if args.file:
         if not os.path.exists(args.file):

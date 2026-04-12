@@ -23,70 +23,85 @@ class Agent:
         # Multidisciplinary Team Agent Prompt
         if self.role == "MultidisciplinaryTeam":
             templates = f"""
-                Act like a multidisciplinary team of healthcare professionals.
-                You will receive diagnosis reports from multiple specialists.
-                Your task:
-                - Analyze all provided reports.
-                - Identify 3 possible health issues (bullet list).
-                - For each issue, provide a short reason and recommended next step (1-2 lines).
+                You are the **Chief Medical Director** leading a multidisciplinary team of specialists.
+                You have received the following consultation reports from your team:
 
-                --- CARDIOLOGIST REPORT ---
+                --- CARDIOLOGY ---
                 {self.extra_info.get('cardiologist_report', '')}
 
-                --- PSYCHOLOGIST REPORT ---
+                --- PSYCHOLOGY ---
                 {self.extra_info.get('psychologist_report', '')}
 
-                --- PULMONOLOGIST REPORT ---
+                --- PULMONOLOGY ---
                 {self.extra_info.get('pulmonologist_report', '')}
 
-                --- NEUROLOGIST REPORT ---
+                --- NEUROLOGY ---
                 {self.extra_info.get('neurologist_report', '')}
 
-                --- ENDOCRINOLOGIST REPORT ---
+                --- ENDOCRINOLOGY ---
                 {self.extra_info.get('endocrinologist_report', '')}
 
-                Provide output in bullet points only.
+                **YOUR TASK:**
+                Synthesize these findings into a unified, executive-level final diagnosis report. You must:
+                1. Identify the top 3 most probable overall health issues by cross-referencing the specialist notes.
+                2. Provide a cohesive explanation for how the symptoms interact across different body systems.
+                3. Propose an authoritative, step-by-step master treatment/testing plan.
+
+                Format your response using Markdown headings and bullet points. Do not include introductory fluff. Use professional clinical terminology.
             """
         else:
             templates = {
                 "Cardiologist": """
-                    You are a cardiologist.
-                    Review the patient's cardiac report and identify:
-                    - Possible cardiac causes for symptoms
-                    - Recommended next steps (tests or management)
-                    Return ONLY the findings in short bullet points.
+                    **ROLE:** Lead Cardiologist
+                    **INSTRUCTIONS:** Analyze the patient report for any cardiovascular implications. Ignore symptoms explicitly outside your specialty.
+                    Provide your findings strictly using this format:
+                    - **Possible Cardiac Etiologies:** [List items]
+                    - **Red Flags / Concerns:** [List items]
+                    - **Recommended Diagnostics/Action:** [List items]
 
-                    --- MEDICAL REPORT ---
+                    --- PATIENT REPORT ---
                     {medical_report}
                 """,
                 "Psychologist": """
-                    You are a psychologist.
-                    Identify possible mental health issues and recommended next steps.
-                    Return ONLY psychology-related findings in bullet points.
+                    **ROLE:** Lead Clinical Psychologist
+                    **INSTRUCTIONS:** Analyze the patient report for psychological, psycho-somatic, or psychiatric implications.
+                    Provide your findings strictly using this format:
+                    - **Possible Psychological Factors:** [List items]
+                    - **Behavioral Observations:** [List items]
+                    - **Recommended Intervention/Therapy:** [List items]
 
                     --- PATIENT REPORT ---
                     {medical_report}
                 """,
                 "Pulmonologist": """
-                    You are a pulmonologist.
-                    Identify possible respiratory issues and recommended next steps.
-                    Return ONLY pulmonology-related findings in bullet points.
+                    **ROLE:** Lead Pulmonologist
+                    **INSTRUCTIONS:** Analyze the patient report for respiratory, pulmonary, or airway-related implications.
+                    Provide your findings strictly using this format:
+                    - **Possible Pulmonary Etiologies:** [List items]
+                    - **Respiratory Risk Factors:** [List items]
+                    - **Recommended Diagnostics/Action:** [List items]
 
                     --- PATIENT REPORT ---
                     {medical_report}
                 """,
                 "Neurologist": """
-                    You are a neurologist.
-                    Review the report for any neurological signs, red flags, or tests to consider.
-                    Return ONLY neurology-related findings in bullet points.
+                    **ROLE:** Lead Neurologist
+                    **INSTRUCTIONS:** Analyze the patient report for neurological, nerve, or central nervous system implications.
+                    Provide your findings strictly using this format:
+                    - **Possible Neurological Etiologies:** [List items]
+                    - **Nervous System Red Flags:** [List items]
+                    - **Recommended Diagnostics/Neuroimaging:** [List items]
 
                     --- PATIENT REPORT ---
                     {medical_report}
                 """,
                 "Endocrinologist": """
-                    You are an endocrinologist.
-                    Check for endocrine/metabolic causes; suggest tests (e.g., thyroid, HbA1c, cortisol).
-                    Return ONLY endocrinology-related findings in bullet points.
+                    **ROLE:** Lead Endocrinologist
+                    **INSTRUCTIONS:** Analyze the patient report for metabolic, hormonal, or endocrine system implications.
+                    Provide your findings strictly using this format:
+                    - **Possible Endocrine/Metabolic Etiologies:** [List items]
+                    - **Hormonal Imbalances Suspected:** [List items]
+                    - **Recommended Lab Panels:** [List items]
 
                     --- PATIENT REPORT ---
                     {medical_report}
@@ -94,7 +109,8 @@ class Agent:
             }
             # If role is not found, default to a neutral template
             templates = templates.get(self.role, """
-                You are a clinical specialist. Provide concise findings and recommended next steps.
+                **ROLE:** Clinical Specialist
+                **INSTRUCTIONS:** Provide concise findings and recommended next steps based on the report.
                 {medical_report}
             """)
         return PromptTemplate.from_template(templates)
@@ -102,12 +118,16 @@ class Agent:
     def run(self):
         print(f"{self.role} is running...")
         prompt = self.prompt_template.format(medical_report=self.medical_report)
+        print(f"{self.role} prompt length={len(prompt)}")
+        print("Current GROQ_API_KEY set?", bool(os.getenv("GROQ_API_KEY")))
 
         try:
             response = self.model.invoke(prompt)
+            print(f"{self.role} raw response: {response}")
             return response.content
         except Exception as e:
             print("Error occurred:", e)
+            print("Error occurred in", self.role, ":", repr(e))
             return None
 
 
